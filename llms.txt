@@ -47,6 +47,13 @@
 - Replacing a clogged filter with a clean one can lower an air conditioner's energy use by 5 to 15 percent (U.S. Department of Energy): https://www.energy.gov/energysaver/maintaining-your-air-conditioner
 - India made a 24°C default setting mandatory for room air conditioners from 1 January 2020 (Ministry of Power, PIB): https://pib.gov.in/PressReleasePage.aspx?PRID=1598508
 
+## Why maintenance matters: the failure chain
+An AC wears down in a chain. A blocked filter cuts airflow; dust then coats the indoor coil, which absorbs less heat; a dusty outdoor coil makes the compressor run longer and hotter; long hot hours wear the capacitor and loosen connections; finally the compressor, the costliest part, can fail. Each step costs more to fix than the one before. A contract catches problems at the first step.
+
+## Savings calculator (aircontrols.in/#savings)
+Estimate of the AC power bill and filter savings for a building. Assumptions: about 1.1 kW drawn per ton while running, compressor running about 70% of the time, 30 days a month. Bill = ACs x tons x 1.1 x 0.7 x hours a day x 30 x months x rate. Clean filters save 5% to 15% of that bill (U.S. Department of Energy). Default rate ₹8.50 per unit, Delhi's non-domestic energy charge above 3 kVA (DERC tariff schedule FY 2019-20, https://www.derc.gov.in/sites/default/files/TARIFF%20SCHEDULE%20FY%202019-20.pdf). Coil cleaning savings are left out because they vary widely (Lawrence Berkeley National Laboratory, https://eta-publications.lbl.gov/publications/dirty-air-conditioners-energy).
+Example: 10 split ACs of 1.5 ton, 10 hours a day, 8 months, ₹8.50 a unit: about 27,700 units and ₹2.36 lakh a year; clean filters save about ₹11,800 to ₹35,300 a year.
+
 ## Frequently asked questions
 
 Q: How much does an AC AMC cost in Delhi NCR?

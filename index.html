@@ -47,7 +47,8 @@
 {"@type":"Question","name":"Is the site survey free?","acceptedAnswer":{"@type":"Answer","text":"For smaller spaces, yes. Larger facilities get a formal written assessment of every unit, and its fee is credited against your AMC if you sign within 30 days."}},
 {"@type":"Question","name":"Which AC types and brands does Air Control maintain?","acceptedAnswer":{"@type":"Answer","text":"All major brands and every common system: split, window, cassette, ducted and VRV or VRF systems, in offices, clinics, hotels, shops, schools, warehouses and cold stores."}},
 {"@type":"Question","name":"Which areas of Delhi NCR does Air Control cover?","acceptedAnswer":{"@type":"Answer","text":"All of Delhi NCR: South, Central, East, West and North Delhi, plus Gurugram, Noida, Greater Noida, Ghaziabad and Faridabad. The team is based in East of Kailash, South Delhi."}},
-{"@type":"Question","name":"Why choose an AMC instead of calling for repairs?","acceptedAnswer":{"@type":"Answer","text":"A repair fixes one failure after it has already cost you a working day. A contract keeps every unit clean and checked so most failures never start, gives you a written record of each unit, and turns unpredictable repair bills into one fixed monthly cost. The U.S. Department of Energy notes that replacing a clogged filter alone can lower an air conditioner's energy use by 5 to 15 percent."}}
+{"@type":"Question","name":"Why choose an AMC instead of calling for repairs?","acceptedAnswer":{"@type":"Answer","text":"A repair fixes one failure after it has already cost you a working day. A contract keeps every unit clean and checked so most failures never start, gives you a written record of each unit, and turns unpredictable repair bills into one fixed monthly cost. The U.S. Department of Energy notes that replacing a clogged filter alone can lower an air conditioner's energy use by 5 to 15 percent."}},
+{"@type":"Question","name":"How much can AC maintenance save on electricity?","acceptedAnswer":{"@type":"Answer","text":"A clean air filter alone can cut an air conditioner's power use by 5 to 15 percent, according to the U.S. Department of Energy. For example, 10 split ACs of 1.5 ton running 10 hours a day for 8 months at Delhi's commercial rate of ₹8.50 a unit use about 27,700 units a year, roughly ₹2.36 lakh, so clean filters save about ₹11,800 to ₹35,300. The larger saving is avoiding breakdowns: regular care stops a dusty filter from turning into a failed capacitor or compressor in peak summer. The calculator on aircontrols.in works this out for your building."}}
 ]}
 ]}
 </script>
@@ -483,7 +484,8 @@ dialog#sources[open]{animation:slideIn .6s var(--ease)}
   .vs-t,.vs-t tbody,.vs-t tr,.vs-t th,.vs-t td{display:block;width:auto}
   .vs-t tr{border-top:1px solid var(--line);padding:18px 0}
   .vs-t th,.vs-t td{border:0;padding:0}
-  .vs-t tbody th{font-family:var(--f-display);font-weight:400;font-size:21px;margin-bottom:12px}
+  .vs-t tbody th{font-family:var(--f-display);font-weight:400;font-size:21px;margin-bottom:12px;width:auto}
+  .vs-t tbody td{width:auto}
   .vs-t td{padding:10px 14px;border-radius:12px;font-size:15.5px}
   .vs-t td::after{content:none}
   .vs-t td[data-l]::before{content:attr(data-l);display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;width:auto;height:auto;background:none;border-radius:0;margin-right:0;top:0}
@@ -547,7 +549,7 @@ input[type=range]:focus-visible{outline:2px solid var(--ice);outline-offset:4px;
 }
 @media(max-width:760px) and (max-height:700px){
   .unit{top:84px;width:52vw}
-  .thermo{top:136px}
+  .thermo{top:152px}
   .thermo .t-num{font-size:52px}
   .band{bottom:84px}
   .band .d-l{font-size:28px}
@@ -1073,6 +1075,7 @@ input[type=range]:focus-visible{outline:2px solid var(--ice);outline-offset:4px;
       <details class="q"><summary>Which AC types and brands do you maintain?<span class="pm"></span></summary><div class="a"><p>All major brands and every common system: split, window, cassette, ducted and VRV or VRF.</p></div></details>
       <details class="q"><summary>Which areas do you cover?<span class="pm"></span></summary><div class="a"><p>All of Delhi NCR: South, Central, East, West and North Delhi, plus Gurugram, Noida, Greater Noida, Ghaziabad and Faridabad. Our team is based in East of Kailash, South Delhi.</p></div></details>
       <details class="q"><summary>Why an AMC instead of calling for repairs?<span class="pm"></span></summary><div class="a"><p>A repair fixes one failure after it has already cost you a working day. A contract keeps every unit clean and checked so most failures never start, gives you a written record of each unit, and turns surprise repair bills into one fixed monthly cost.</p></div></details>
+      <details class="q"><summary>How much can AC maintenance save on electricity?<span class="pm"></span></summary><div class="a"><p>A clean air filter alone can cut an AC's power use by 5 to 15 percent.<sup class="src"><a data-src="3">3</a></sup> For 10 split ACs of 1.5 ton running 10 hours a day for 8 months at ₹8.50 a unit, that's about ₹11,800 to ₹35,300 a year. The bigger saving is the breakdown that never happens. <a href="#savings" style="text-decoration:underline">Work it out for your building</a>.</p></div></details>
     </div>
   </div>
 </section>
