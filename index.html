@@ -141,7 +141,7 @@ html:not(.js) .js-only{display:none!important}
 .band .note{margin-top:16px;font-size:15.5px;color:#B9C4CE;max-width:46ch}
 .band::before{content:"";position:absolute;inset:-70px -90px -60px -70px;background:radial-gradient(closest-side,rgba(11,22,34,.82),rgba(11,22,34,.5) 60%,transparent);z-index:-1}
 .band .sup a{pointer-events:auto}
-.settle{position:absolute;inset:0;display:flex;align-items:flex-end;padding:100px 0 clamp(40px,9vh,96px)}
+.settle{position:absolute;inset:0;display:flex;align-items:flex-end;align-items:safe flex-end;padding:100px 0 clamp(40px,9vh,96px)}
 .js .settle{opacity:0;pointer-events:none}
 .settle::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,22,34,.88),rgba(11,22,34,.35) 55%,transparent 80%);pointer-events:none}
 .settle .wrap{position:relative;width:100%}
@@ -424,6 +424,138 @@ dialog#sources[open]{animation:slideIn .6s var(--ease)}
 .wa-float svg{width:28px;height:28px}
 @media(max-width:760px){.wa-float{display:none}}
 
+/* why: the chain */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chain{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:clamp(16px,2vw,28px);position:relative}
+.chain::before,.chain::after{content:"";position:absolute;left:46px;right:46px;top:45px;height:2px;border-radius:2px;background:linear-gradient(90deg,#2E8FA3,#C6A15B 55%,#E8743B)}
+.chain::before{opacity:.18}
+.chain::after{transform-origin:left;transform:scaleX(0);transition:transform 2.6s var(--ease) .3s}
+.chain.in::after{transform:scaleX(1)}
+.lk{position:relative;min-width:0}
+.lk-dot{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:1px solid var(--line);position:relative;z-index:1;margin-bottom:24px;color:var(--c);box-shadow:0 0 0 8px var(--paper)}
+.lk-dot svg{width:36px;height:36px}
+.lk-n{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.lk h3{font-family:var(--f-display);font-weight:400;font-size:clamp(21px,1.8vw,25px);line-height:1.15;margin-bottom:10px}
+.lk p{color:var(--muted);font-size:15.5px;line-height:1.55}
+.lk .lk-fix{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);color:var(--text);font-weight:500}
+.lk-fix span{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-bottom:4px}
+.lk-cost{height:6px;border-radius:6px;background:var(--paper-2);margin-top:12px;overflow:hidden}
+.lk-cost i{display:block;height:100%;width:var(--w);background:var(--c);border-radius:6px;transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease)}
+.chain.in .lk-cost i{transform:scaleX(1)}
+.chain.in .lk:nth-child(2) .lk-cost i{transition-delay:.35s}.chain.in .lk:nth-child(3) .lk-cost i{transition-delay:.7s}.chain.in .lk:nth-child(4) .lk-cost i{transition-delay:1.05s}.chain.in .lk:nth-child(5) .lk-cost i{transition-delay:1.4s}
+.pill{display:inline-block;margin-top:16px;padding:7px 13px;border-radius:999px;font-family:var(--f-mono);font-size:10.5px!important;letter-spacing:.1em;text-transform:uppercase;line-height:1.35!important}
+.pill.ice{background:rgba(46,143,163,.12);color:#1F6F80!important}
+.pill.heat{background:rgba(232,116,59,.12);color:#B25A2C!important}
+.chain-note{margin-top:28px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sub-h{margin:clamp(72px,9vw,120px) 0 clamp(28px,3vw,40px);max-width:24ch}
+.costs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cost{border:1px solid var(--line);border-radius:24px;padding:28px;background:#FBF9F4;transition:transform .6s var(--ease),border-color .4s,opacity 1s var(--ease)}
+.cost:hover{transform:translateY(-4px);border-color:var(--heat)}
+.cost .mono{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#B25A2C}
+.cost h3{font-family:var(--f-display);font-weight:400;font-size:clamp(22px,2vw,26px);line-height:1.15;margin:14px 0 10px}
+.cost p{color:var(--muted);font-size:15.5px}
+.vs-t{width:100%;border-collapse:separate;border-spacing:0;font-size:16px}
+.vs-t th,.vs-t td{padding:20px 22px;text-align:left;vertical-align:top;border-top:1px solid var(--line);line-height:1.45}
+.vs-t thead th{border-top:0;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400;padding-top:0}
+.vs-t thead th.us{color:#1F6F80}
+.vs-t tbody th{font-weight:500;width:28%;color:var(--text)}
+.vs-t td{color:var(--muted);width:36%}
+.vs-t td.us{color:var(--text);background:rgba(127,214,227,.12)}
+.vs-t tbody tr:first-child td.us{border-top-left-radius:16px;border-top-right-radius:16px}
+.vs-t tbody tr:last-child td.us{border-bottom-left-radius:16px;border-bottom-right-radius:16px}
+.vs-t td.us::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ice-deep);margin-right:10px;vertical-align:middle;position:relative;top:-1px}
+@media(max-width:1000px){.costs{grid-template-columns:1fr}}
+@media(max-width:900px){
+  .chain{grid-template-columns:1fr;row-gap:0}
+  .chain::before,.chain::after{left:27px;right:auto;top:28px;bottom:28px;width:2px;height:auto;background:linear-gradient(180deg,#2E8FA3,#C6A15B 55%,#E8743B)}
+  .chain::after{transform-origin:top;transform:scaleY(0)}
+  .chain.in::after{transform:scaleY(1)}
+  .lk{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:18px;padding-bottom:38px}
+  .lk:last-child{padding-bottom:0}
+  .lk>*{grid-column:2}
+  .lk .lk-dot{grid-column:1;grid-row:1/span 7;width:56px;height:56px;margin:0;box-shadow:0 0 0 6px var(--paper)}
+  .lk-dot svg{width:24px;height:24px}
+  .pill{justify-self:start}
+}
+@media(max-width:700px){
+  .vs-t thead{display:none}
+  .vs-t,.vs-t tbody,.vs-t tr,.vs-t th,.vs-t td{display:block;width:auto}
+  .vs-t tr{border-top:1px solid var(--line);padding:18px 0}
+  .vs-t th,.vs-t td{border:0;padding:0}
+  .vs-t tbody th{font-family:var(--f-display);font-weight:400;font-size:21px;margin-bottom:12px}
+  .vs-t td{padding:10px 14px;border-radius:12px;font-size:15.5px}
+  .vs-t td::after{content:none}
+  .vs-t td[data-l]::before{content:attr(data-l);display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;width:auto;height:auto;background:none;border-radius:0;margin-right:0;top:0}
+  .vs-t td.us{margin-top:6px;border-radius:12px!important}
+  .vs-t td.us[data-l]::before{color:#1F6F80}
+}
+
+/* savings calculator */
+.calc{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,3vw,40px);align-items:start}
+.calc-in{display:grid;gap:30px}
+.cf{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;row-gap:12px;column-gap:16px}
+.cf label,.cf .cf-l{font-size:16px;color:#D5DEE6}
+.cf output{font-family:var(--f-display);font-size:28px;line-height:1;color:var(--ice);font-variant-numeric:tabular-nums;text-align:right}
+.cf input[type=range],.cf .seg,.cf .cf-hint{grid-column:1/-1}
+.cf-hint{font-size:14px;color:var(--muted-d);line-height:1.5}
+.cf-row input[type=number]{width:110px;justify-self:end;padding:10px 12px;border-radius:12px;border:1px solid rgba(127,214,227,.3);background:rgba(255,255,255,.04);color:var(--paper);font:inherit;font-size:18px;text-align:right}
+.cf-row input[type=number]:focus{outline:2px solid var(--ice);outline-offset:2px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--ice) var(--p),rgba(255,255,255,.14) var(--p))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:rgba(255,255,255,.14)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--ice)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--paper);border:5px solid var(--ice);margin-top:-9px;box-shadow:0 0 0 6px rgba(127,214,227,.15)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--paper);border:5px solid var(--ice)}
+input[type=range]:focus-visible{outline:2px solid var(--ice);outline-offset:4px;border-radius:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:inline-block;padding:10px 16px;border-radius:999px;border:1px solid rgba(127,214,227,.28);font-size:15px;color:#D5DEE6;transition:background .3s,color .3s,border-color .3s}
+.seg input:checked+span{background:var(--ice);color:var(--ink);border-color:var(--ice)}
+.seg input:focus-visible+span{outline:2px solid var(--ice);outline-offset:2px}
+.calc-out{position:sticky;top:96px;border-radius:28px;padding:clamp(24px,3vw,40px);background:radial-gradient(120% 90% at 100% 0%,#173049,#0F1D2C 70%);border:1px solid rgba(127,214,227,.16)}
+.co-k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-d)}
+.co-big{font-family:var(--f-display);font-size:clamp(42px,5vw,68px);line-height:1;letter-spacing:-.03em;margin-top:10px;font-variant-numeric:tabular-nums;color:var(--paper)}
+.co-big small,.co-mid small{font-family:var(--f-body);font-size:15px;letter-spacing:0;color:var(--muted-d)}
+.co-sub{margin-top:8px;color:var(--muted-d);font-size:15px}
+.co-bar{position:relative;height:14px;border-radius:8px;background:rgba(255,255,255,.08);margin:26px 0 34px}
+.co-bar i{position:absolute;right:0;top:0;bottom:0;width:15%;border-radius:0 8px 8px 0;background:repeating-linear-gradient(135deg,var(--ice) 0 6px,#5FC2D2 6px 12px)}
+.co-bar i::before{content:"";position:absolute;left:0;top:-5px;bottom:-5px;width:2px;background:var(--ice);opacity:.6}
+.co-bar-l{position:absolute;right:0;top:22px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ice);white-space:nowrap}
+.co-save,.co-down{padding-top:20px;border-top:1px solid rgba(127,214,227,.14);margin-top:20px}
+.co-mid{font-family:var(--f-display);font-size:clamp(28px,3vw,38px);line-height:1.1;margin-top:8px;color:var(--ice);font-variant-numeric:tabular-nums}
+.co-mid.hot{color:#F09A6A}
+.co-mid.dim{font-family:var(--f-body);font-size:15px;color:var(--muted-d);line-height:1.5}
+.calc-out .btn{margin-top:28px;width:100%;justify-content:center}
+.co-note{margin-top:18px;font-size:13.5px;color:var(--muted-d);line-height:1.55}
+@media(max-width:900px){.calc{grid-template-columns:1fr}.calc-out{position:relative;top:0}}
+
+/* overlap fixes */
+.cl-s{display:none}
+@media(min-width:761px){.band{max-width:min(600px,54vw)}}
+@media(min-width:761px) and (max-width:1100px){.thermo .t-num{font-size:clamp(64px,10vw,140px)}}
+@media(max-width:760px){
+  .band{max-width:88vw}
+  .settle{padding:84px 0 30px}
+  .settle .facts{display:none}
+  .settle .lede{font-size:16px;line-height:1.55}
+  .settle .actions{margin-top:24px;flex-wrap:nowrap}
+  .settle .actions .btn{flex:1 1 0;justify-content:center;padding:15px 14px;white-space:nowrap}
+  .cl-l{display:none}.cl-s{display:inline}
+  .proto-fig{position:relative;top:0}
+}
+@media(max-width:760px) and (max-height:700px){
+  .unit{top:84px;width:52vw}
+  .thermo{top:136px}
+  .thermo .t-num{font-size:52px}
+  .band{bottom:84px}
+  .band .d-l{font-size:28px}
+  .band .note{font-size:14px;margin-top:10px}
+  .settle h1 .kicker{margin-bottom:12px}
+  .settle h1{margin-bottom:14px;font-size:38px}
+  .settle .actions{margin-top:18px}
+}
+@media(min-width:761px) and (max-width:900px){.proto-fig{position:relative;top:0}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .js .film{height:auto}.js .stage{position:relative;height:auto;min-height:100vh}
@@ -442,6 +574,7 @@ dialog#sources[open]{animation:slideIn .6s var(--ease)}
       <span>Air Control<small>Delhi NCR · since 1987</small></span>
     </a>
     <ul class="nav-links">
+      <li><a href="#savings">Savings</a></li>
       <li><a href="#how">How it works</a></li>
       <li><a href="#protocol">The 9 points</a></li>
       <li><a href="#sectors">Who we serve</a></li>
@@ -495,7 +628,7 @@ dialog#sources[open]{animation:slideIn .6s var(--ease)}
         <p class="lede" id="what-is">For every space you call yours. Air Control looks after the air conditioning in offices, clinics, hotels, shops, schools, cold stores and missions across Delhi NCR, on a fixed plan, from ₹208 a month.</p>
         <div class="actions">
           <a class="btn btn-ice" href="#survey">Book a site survey <svg class="arr" viewBox="0 0 20 20" fill="none"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
-          <a class="btn btn-ghost" href="tel:+919312264832" data-ev="click_call">Call +91 93122 64832</a>
+          <a class="btn btn-ghost" href="tel:+919312264832" data-ev="click_call"><span class="cl-l">Call +91 93122 64832</span><span class="cl-s">Call us</span></a>
         </div>
         <div class="facts" id="facts">
           <div><b><span data-count="1987" data-plain>1987</span></b><span>Established</span></div>
@@ -519,38 +652,143 @@ dialog#sources[open]{animation:slideIn .6s var(--ease)}
     <div class="head">
       <div>
         <p class="eyebrow" data-r>Why a contract</p>
-        <h2 class="d-l split" data-split>Breakdowns are decided <em>months before</em> they happen.</h2>
+        <h2 class="d-l split" data-split>An AC doesn't break in a day. <em>It wears down in a chain.</em></h2>
       </div>
-      <p class="lede" data-r>A coil nobody cleaned in winter is the unit that stops on the hottest afternoon in June. A contract takes that failure off your calendar and turns it into one fixed monthly cost.</p>
+      <p class="lede" data-r>Every part of an air conditioner depends on the one before it. Skip the small job, and the next part works harder, costs more to run, and finally fails. A contract stops the chain at the first link, where the fix is cheapest.</p>
     </div>
-    <div class="why-grid">
-      <figure class="chart" data-r="scale">
-        <span class="tag mono">Illustration</span>
-        <h3>Same AC, two very different years.</h3>
-        <svg viewBox="0 0 640 340" role="img" aria-labelledby="chT">
-          <title id="chT">How cooling performance drifts through the year without maintenance, compared with units kept on a maintenance contract</title>
-          <g font-family="IBM Plex Mono,monospace" font-size="10" fill="#7A8591" letter-spacing="1.5">
-            <text x="40" y="326">JAN</text><text x="150" y="326">MAR</text><text x="262" y="326">MAY</text><text x="372" y="326">JUL</text><text x="484" y="326">SEP</text><text x="586" y="326">NOV</text>
-          </g>
-          <text x="40" y="40" font-family="IBM Plex Mono,monospace" font-size="10" fill="#7A8591" letter-spacing="1.5">COOLING PERFORMANCE</text>
-          <path d="M40 300H630" stroke="#D8D0C1"/>
-          <rect x="250" y="20" width="130" height="280" fill="rgba(232,116,59,.08)"/>
-          <text x="262" y="292" font-family="IBM Plex Mono,monospace" font-size="10" fill="#B25A2C" letter-spacing="1.5">PEAK HEAT</text>
-          <path class="draw" d="M40 62 C120 66 180 82 240 106 S300 130 318 152 L326 262 L340 264 C380 240 420 196 470 186 S580 178 630 176" stroke="#E8743B" stroke-width="2.4" fill="none"/>
-          <circle cx="326" cy="262" r="6" fill="#E8743B" class="pop"/>
-          <text x="338" y="252" font-family="IBM Plex Mono,monospace" font-size="10" fill="#B25A2C" letter-spacing="1.2" class="pop">BREAKDOWN</text>
-          <path class="draw" d="M40 64 L120 68 L122 60 L250 66 L252 58 L380 64 L382 56 L510 62 L512 56 L630 60" stroke="#2E8FA3" stroke-width="2.4" fill="none"/>
-          <g fill="#2E8FA3" class="pop"><circle cx="121" cy="60" r="3.5"/><circle cx="251" cy="58" r="3.5"/><circle cx="381" cy="56" r="3.5"/><circle cx="511" cy="56" r="3.5"/></g>
-        </svg>
-        <div class="legend"><span><b style="background:#2E8FA3"></b>On contract, dots are service visits</span><span><b style="background:#E8743B"></b>Left alone until it fails</span></div>
-      </figure>
-      <div class="stats">
-        <div class="stat" data-r><b class="hot"><span data-count="46.8" data-dec="1">46.8</span>°C</b><p>Delhi's highest temperature in 79 years, at Safdarjung on 29 May 2024.<sup class="src"><a data-src="1">1</a></sup></p></div>
-        <div class="stat" data-r><b class="hot"><span data-count="8748">8,748</span> MW</b><p>The city's record peak power demand, set on 29 June 2026 as cooling load climbed.<sup class="src"><a data-src="2">2</a></sup></p></div>
-        <div class="stat" data-r><b class="cool">5 to 15%</b><p>Less energy used when a clogged AC filter is swapped for a clean one.<sup class="src"><a data-src="3">3</a></sup></p></div>
-      </div>
+
+    <ol class="chain" data-r aria-label="How a neglected AC fails, step by step">
+      <li class="lk" style="--c:#2E8FA3;--w:10%">
+        <span class="lk-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4.5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 9.5h17M3.5 14.5h17M8.5 4.5v15M15.5 4.5v15" stroke="currentColor" stroke-width="1.1" opacity=".6"/></svg></span>
+        <span class="lk-n">01 · Air filter</span>
+        <h3>Dust blocks the filter</h3>
+        <p>Less air gets through, so the room takes longer to cool and the AC runs longer.<sup class="src"><a data-src="3">3</a></sup></p>
+        <p class="lk-fix"><span>Fix at this stage</span>A routine clean</p>
+        <div class="lk-cost" aria-hidden="true"><i></i></div>
+        <p class="pill ice">A contract fixes it here</p>
+      </li>
+      <li class="lk" style="--c:#4E9A92;--w:22%">
+        <span class="lk-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 10h16M4 14h16M4 18h16" stroke="currentColor" stroke-width="1.4"/><path d="M7 4v16M17 4v16" stroke="currentColor" stroke-width="1.1" opacity=".6"/></svg></span>
+        <span class="lk-n">02 · Indoor coil</span>
+        <h3>Dirt coats the cooling coil</h3>
+        <p>Air slips past a choked filter and leaves dust on the coil, so it soaks up less heat from the room.<sup class="src"><a data-src="3">3</a></sup></p>
+        <p class="lk-fix"><span>Fix at this stage</span>A coil wash</p>
+        <div class="lk-cost" aria-hidden="true"><i></i></div>
+      </li>
+      <li class="lk" style="--c:#C6A15B;--w:38%">
+        <span class="lk-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.4"/><circle cx="10" cy="12" r="4" stroke="currentColor" stroke-width="1.2"/><path d="M10 8v8M6 12h8" stroke="currentColor" stroke-width="1" opacity=".6"/><path d="M16.5 8v8" stroke="currentColor" stroke-width="1.2"/></svg></span>
+        <span class="lk-n">03 · Outdoor unit</span>
+        <h3>The outdoor coil can't shed heat</h3>
+        <p>Delhi dust packs the fins, so the compressor runs longer and hotter to keep up.<sup class="src"><a data-src="3">3</a></sup></p>
+        <p class="lk-fix"><span>Fix at this stage</span>A condenser wash</p>
+        <div class="lk-cost" aria-hidden="true"><i></i></div>
+      </li>
+      <li class="lk" style="--c:#D98A47;--w:62%">
+        <span class="lk-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M13 3 6 13h5l-1 8 7-10h-5l1-8z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+        <span class="lk-n">04 · Electricals</span>
+        <h3>Parts start to wear out</h3>
+        <p>Long, hot hours weaken the capacitor and loosen connections. This is the classic summer breakdown.</p>
+        <p class="lk-fix"><span>Fix at this stage</span>A replacement part</p>
+        <div class="lk-cost" aria-hidden="true"><i></i></div>
+      </li>
+      <li class="lk" style="--c:#E8743B;--w:100%">
+        <span class="lk-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.4"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="1.2" opacity=".7"/></svg></span>
+        <span class="lk-n">05 · Compressor</span>
+        <h3>The heart of the AC gives out</h3>
+        <p>The compressor is the costliest part of the unit. When it fails, the room stays warm until it's replaced.</p>
+        <p class="lk-fix"><span>Fix at this stage</span>A major repair, or a new unit</p>
+        <div class="lk-cost" aria-hidden="true"><i></i></div>
+        <p class="pill heat">Without a contract, it ends here</p>
+      </li>
+    </ol>
+    <p class="chain-note mono" data-r>The bars show how the cost of a fix grows at each stage. Illustration, not a price list.</p>
+
+    <h3 class="d-m sub-h" data-r>An unserviced system costs you <em>three ways.</em></h3>
+    <div class="costs">
+      <div class="cost" data-r><span class="mono">01 · On every bill</span><h3>Higher power use, every hour</h3><p>Swapping a clogged filter for a clean one can cut an AC's power use by 5 to 15 percent.<sup class="src"><a data-src="3">3</a></sup> Skip it, and you pay that gap all season.</p></div>
+      <div class="cost" data-r><span class="mono">02 · On the worst day</span><h3>Repairs that land in June</h3><p>Worn parts fail when the load is highest. In Delhi that's peak summer, when everyone wants a technician at once.</p></div>
+      <div class="cost" data-r><span class="mono">03 · In lost hours</span><h3>A room you can't use</h3><p>A warm clinic, showroom or server room costs more than the repair. You lose patients, sales, stock or uptime.</p></div>
+    </div>
+
+    <div class="vs" data-r>
+      <h3 class="d-m sub-h">Two ways to run your ACs. <em>One of them you can budget for.</em></h3>
+      <table class="vs-t">
+        <thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col">Call when it breaks</th><th scope="col" class="us">On an Air Control contract</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Who spots a problem first</th><td data-l="Call when it breaks">You, when the room turns warm</td><td class="us" data-l="On a contract">Our team, at a scheduled visit</td></tr>
+          <tr><th scope="row">When you pay</th><td data-l="Call when it breaks">Whenever something breaks, often at the height of summer</td><td class="us" data-l="On a contract">One fixed amount, from ₹208 a month</td></tr>
+          <tr><th scope="row">What a fault costs</th><td data-l="Call when it breaks">The repair, plus the hours the room is out of use</td><td class="us" data-l="On a contract">Usually a small fix, caught early</td></tr>
+          <tr><th scope="row">How fast help comes</th><td data-l="Call when it breaks">Whenever a technician is free</td><td class="us" data-l="On a contract">Within 2 hours for commercial sites</td></tr>
+          <tr><th scope="row">What you know about your ACs</th><td data-l="Call when it breaks">Nothing, until one fails</td><td class="us" data-l="On a contract">A written report on every unit, every six months</td></tr>
+          <tr><th scope="row">Costly parts like PCBs</th><td data-l="Call when it breaks">Quoted on the spot, when you have no time to compare</td><td class="us" data-l="On a contract">Priority-quoted, fitted only with your approval</td></tr>
+        </tbody>
+      </table>
     </div>
     <div class="iso" data-iso style="margin-top:clamp(64px,8vw,110px)"></div>
+  </div>
+</section>
+
+<section class="sec on-ink" id="savings">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow" data-r>Your numbers</p>
+        <h2 class="d-l split" data-split>See what your ACs cost to run, <em>and what care saves.</em></h2>
+      </div>
+      <p class="lede" data-r>Set the sliders to match your building. You get a working estimate in seconds. The site survey gives you the exact figure.</p>
+    </div>
+    <div class="calc" id="calc" data-r>
+      <div class="calc-in">
+        <div class="cf">
+          <label for="cN">How many ACs</label><output id="oN" for="cN">10</output>
+          <input type="range" id="cN" min="1" max="150" value="10">
+        </div>
+        <div class="cf">
+          <span class="cf-l" id="tonL">Average size</span>
+          <div class="seg" role="radiogroup" aria-labelledby="tonL">
+            <label><input type="radio" name="ton" value="1"><span>1 ton</span></label>
+            <label><input type="radio" name="ton" value="1.5" checked><span>1.5 ton</span></label>
+            <label><input type="radio" name="ton" value="2"><span>2 ton</span></label>
+            <label><input type="radio" name="ton" value="3"><span>3 ton</span></label>
+            <label><input type="radio" name="ton" value="5"><span>5 ton</span></label>
+          </div>
+        </div>
+        <div class="cf">
+          <label for="cH">Hours a day they run</label><output id="oH" for="cH">10</output>
+          <input type="range" id="cH" min="2" max="24" value="10">
+        </div>
+        <div class="cf">
+          <label for="cM">Months of cooling a year</label><output id="oM" for="cM">8</output>
+          <input type="range" id="cM" min="3" max="12" value="8">
+        </div>
+        <div class="cf cf-row">
+          <label for="cR">Your power rate, ₹ per unit</label>
+          <input type="number" id="cR" min="1" max="30" step="0.1" value="8.5" inputmode="decimal">
+          <p class="cf-hint">8.50 is Delhi's commercial energy charge.<sup class="src"><a data-src="5">5</a></sup> Use the rate on your bill if you know it.</p>
+        </div>
+        <div class="cf">
+          <label for="cD">Optional: what one hour without cooling costs you</label><output id="oD" for="cD">Skip</output>
+          <input type="range" id="cD" min="0" max="100000" step="500" value="0">
+          <p class="cf-hint">Think lost sales, idle staff, spoiled stock or cancelled appointments.</p>
+        </div>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <p class="mono co-k">Your ACs' power bill</p>
+        <p class="co-big"><span id="rBill">₹0</span><small> a year</small></p>
+        <p class="co-sub">About <span id="rKwh">0</span> units of electricity.</p>
+        <div class="co-bar" aria-hidden="true"><i id="rBar"></i><span class="co-bar-l mono">Clean filters save this slice</span></div>
+        <div class="co-save">
+          <p class="mono co-k">Clean filters alone can save</p>
+          <p class="co-mid"><span id="rLo">₹0</span> to <span id="rHi">₹0</span><small> a year</small></p>
+        </div>
+        <div class="co-down" id="rDownWrap">
+          <p class="mono co-k">One day with a broken AC costs you</p>
+          <p class="co-mid hot" id="rDown">Add an hourly figure to see this</p>
+        </div>
+        <a class="btn btn-ice" href="#survey" id="calcGo">Get my exact figure <svg class="arr" viewBox="0 0 20 20" fill="none"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <p class="co-note">An estimate, not a quote. It counts filter savings only, because coil, gas and electrical care protect the unit but their power effect varies from site to site.<sup class="src"><a data-src="6">6</a></sup> How we work it out is in the data notes.<sup class="src"><a data-src="7">7</a></sup></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -738,6 +976,7 @@ dialog#sources[open]{animation:slideIn .6s var(--ease)}
       <form id="lead" action="https://api.web3forms.com/submit" method="POST" novalidate>
         <input type="hidden" name="access_key" value="0b3287e6-ba3f-4a09-93ed-2212b40ea680">
         <input type="hidden" name="subject" value="New AMC site survey request, aircontrols.in">
+        <input type="hidden" name="estimate" value="">
         <input type="hidden" name="from_name" value="aircontrols.in">
         <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
         <div class="prog js-only" aria-hidden="true"><i class="ok"></i><i></i><i></i><i></i></div>
@@ -878,8 +1117,11 @@ dialog#sources[open]{animation:slideIn .6s var(--ease)}
       <li id="s2">Delhi's peak power demand reached 8,748 MW on 29 June 2026, above the earlier record of 8,656 MW on 19 June 2024 (Delhi SLDC and Tata Power-DDL, reported by WION).<br><a href="https://www.wionews.com/india-news/electricity-crisis-in-delhi-national-capital-hits-record-8-748-mw-peak-power-demand-amid-heatwave-1782746199236" target="_blank" rel="noopener">wionews.com</a></li>
       <li id="s3">"Replacing a dirty, clogged filter with a clean one can lower your air conditioner's energy consumption by 5% to 15%." Dirt on coils "reduces airflow and insulates the coil". U.S. Department of Energy, Energy Saver.<br><a href="https://www.energy.gov/energysaver/maintaining-your-air-conditioner" target="_blank" rel="noopener">energy.gov</a></li>
       <li id="s4">The 24°C default setting for room air conditioners became mandatory from 1 January 2020 (Ministry of Power, Press Information Bureau, 6 January 2020).<br><a href="https://pib.gov.in/PressReleasePage.aspx?PRID=1598508" target="_blank" rel="noopener">pib.gov.in</a></li>
+      <li id="s5">Delhi's non-domestic tariff: energy charge of ₹8.50 per kVAh for connections above 3 kVA, before fixed charges and surcharges (DERC tariff schedule, FY 2019-20). Your own bill is the better figure.<br><a href="https://www.derc.gov.in/sites/default/files/TARIFF%20SCHEDULE%20FY%202019-20.pdf" target="_blank" rel="noopener">derc.gov.in</a></li>
+      <li id="s6">How much dirty coils raise power use varies widely. A Lawrence Berkeley National Laboratory study found typical losses under 5%, with larger losses on marginal systems and in harsh conditions. So the calculator counts filter savings only.<br><a href="https://eta-publications.lbl.gov/publications/dirty-air-conditioners-energy" target="_blank" rel="noopener">eta-publications.lbl.gov</a></li>
+      <li id="s7">How the calculator works: each AC draws about 1.1 kW per ton while running, the compressor runs about 70% of the time, and a month has 30 days. Power bill = ACs × tons × 1.1 × 0.7 × hours × 30 × months × your rate. Filter savings are 5% to 15% of that bill (source 3). Downtime cost = your hourly figure × hours a day. These are working assumptions, not measured readings from your site.</li>
     </ol>
-    <p style="margin-top:28px;color:var(--muted);font-size:14px">The performance chart illustrates how unmaintained units drift. It is not measured data. The condition report shows a sample layout with example readings.</p>
+    <p style="margin-top:28px;color:var(--muted);font-size:14px">The cost bars in the failure chain are an illustration, not a price list. The condition report shows a sample layout with example readings.</p>
   </div>
 </dialog>
 
@@ -954,6 +1196,46 @@ var drawIO=new IntersectionObserver(function(es){es.forEach(function(e){
 })},{threshold:.25});
 if(!RM)$$('.chart svg,#map').forEach(function(s){drawIO.observe(s)});
 
+/* savings calculator */
+(function(){
+  var c=$('#calc');if(!c)return;
+  var nI=$('#cN'),hI=$('#cH'),mI=$('#cM'),rI=$('#cR'),dI=$('#cD');
+  var oN=$('#oN'),oH=$('#oH'),oM=$('#oM'),oD=$('#oD');
+  var rBill=$('#rBill'),rKwh=$('#rKwh'),rLo=$('#rLo'),rHi=$('#rHi'),rDown=$('#rDown'),rBar=$('#rBar');
+  var KW_PER_TON=1.1,DUTY=0.7,DAYS=30;
+  function inr(v){return '₹'+(Math.round(v/100)*100).toLocaleString('en-IN')}
+  function num(v){return Math.round(v).toLocaleString('en-IN')}
+  var cur={};
+  function tween(el,key,to,f){
+    var from=cur[key]==null?to:cur[key];cur[key]=to;
+    if(RM||from===to){el.textContent=f(to);return}
+    var t0=null,d=520;
+    requestAnimationFrame(function s(t){if(cur[key]!==to)return;if(!t0)t0=t;var p=clamp((t-t0)/d,0,1),e=1-Math.pow(1-p,3);el.textContent=f(lerp(from,to,e));if(p<1)requestAnimationFrame(s)});
+  }
+  function fill(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')}
+  function ton(){var x=$('input[name=ton]:checked',c);return x?parseFloat(x.value):1.5}
+  var last={};
+  function upd(){
+    var n=+nI.value,t=ton(),h=+hI.value,m=+mI.value,r=parseFloat(rI.value),d=+dI.value;
+    if(!(r>0))r=0;
+    [nI,hI,mI,dI].forEach(fill);
+    oN.textContent=n;oH.textContent=h+' h';oM.textContent=m;oD.textContent=d?inr(d):'Skip';
+    var kwh=n*t*KW_PER_TON*DUTY*h*DAYS*m,bill=kwh*r;
+    tween(rBill,'b',bill,inr);tween(rKwh,'k',kwh,num);tween(rLo,'l',bill*0.05,inr);tween(rHi,'h',bill*0.15,inr);
+    if(d>0){rDown.classList.remove('dim');tween(rDown,'d',d*h,inr)}else{cur.d=null;rDown.classList.add('dim');rDown.textContent='Set the optional last slider to see this.'}
+    last={n:n,t:t,h:h,m:m,r:r,d:d,bill:bill,kwh:kwh};
+  }
+  c.addEventListener('input',upd);c.addEventListener('change',upd);upd();
+  var used=false;c.addEventListener('input',function(){if(!used){used=true;track('calc_used')}},{once:false});
+  $('#calcGo').addEventListener('click',function(){
+    track('calc_cta');
+    var n=last.n,v=n<=5?'1 to 5':n<=15?'6 to 15':n<=40?'16 to 40':'More than 40';
+    var u=$('#lead input[name=units][value="'+v+'"]');if(u)u.checked=true;
+    var hid=$('#lead input[name=estimate]');
+    if(hid)hid.value=n+' ACs, about '+last.t+' ton each, '+last.h+' h a day, '+last.m+' months, rate '+last.r+'/unit. Estimated AC power bill '+inr(last.bill)+' a year; filter savings '+inr(last.bill*.05)+' to '+inr(last.bill*.15)+(last.d?'; downtime cost '+inr(last.d)+' an hour':'')+'.';
+  });
+})();
+
 /* nav, dock */
 var nav=$('#nav'),dock=$('#dock'),waf=$('#waf'),film=$('.film'),survey=$('#survey'),lightSecs=$$('#why,#protocol,#reports,#faq');
 function onScroll(){
@@ -990,9 +1272,9 @@ function frame(t){
   set('tb',tBar,'transform','scaleY('+(1-mix*0.55).toFixed(3)+')');
   set('vn',vane,'transform','translateY('+(mix*9).toFixed(1)+'px)');set('vo',vane,'opacity',(0.55+mix*0.45).toFixed(2));
   bands.forEach(function(b,i){var o=sstep(b.a,b.a+.06,p)*(1-sstep(b.z-.06,b.z,p));o=Math.round(o*100)/100;if(o!==b.o){b.o=o;b.el.style.opacity=o;b.el.style.transform='translateY('+((1-o)*24).toFixed(1)+'px)'}});
-  var so=Math.round(sstep(0.8,0.92,p)*100)/100;set('un',unit,'opacity',(1-so*0.88).toFixed(2));set('so',settle,'opacity',String(so));set('sp',settle,'pointerEvents',so>.5?'auto':'none');
+  var so=Math.round(sstep(0.8,0.92,p)*100)/100;set('un',unit,'opacity',(1-so).toFixed(2));set('so',settle,'opacity',String(so));set('sp',settle,'pointerEvents',so>.5?'auto':'none');
   if(so>.4&&!settled){settled=true;countUp(facts)}
-  set('th',thermo,'opacity',(1-sstep(0.76,0.86,p)*(W<760?1:0.82)).toFixed(2));
+  set('th',thermo,'opacity',(1-sstep(0.74,0.84,p)).toFixed(2));
   set('cu',cue,'opacity',(1-sstep(0.01,0.05,p)).toFixed(2));
   /* particles */
   ctx.setTransform(DPR,0,0,DPR,0,0);
