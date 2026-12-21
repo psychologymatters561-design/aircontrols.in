@@ -164,6 +164,7 @@ html:not(.js) .js-only{display:none!important}
   .facts div{padding:12px 12px 0 0}
   .band{bottom:120px}
   .settle .actions .btn{flex:1 1 100%;justify-content:center}
+  .cue{display:none}
 }
 @media(max-height:720px) and (min-width:761px){.settle .facts{display:none}}
 
@@ -941,7 +942,7 @@ var io=new IntersectionObserver(function(es){
   });
 },{rootMargin:'0px 0px -10% 0px',threshold:0.06});
 $$('[data-r],[data-split],[data-iso],[data-steps]').forEach(function(el){
-  if(el.matches('.ind')){el.style.setProperty('--d',($$('.ind',el.parentNode).indexOf(el)*0.07)+'s')}else if(el.matches('.step,.stat')){el.style.transitionDelay=($$('.step,.stat',el.parentNode).indexOf(el)*0.08)+'s'}
+  if(el.matches('.ind')){el.style.setProperty('--d',($$('.ind',el.parentNode).indexOf(el)*0.07)+'s')}else if(el.matches('.step,.stat')&&window.innerWidth>900){el.style.transitionDelay=($$('.step,.stat',el.parentNode).indexOf(el)*0.08)+'s'}
   io.observe(el);
 });
 
@@ -991,7 +992,7 @@ function frame(t){
   bands.forEach(function(b,i){var o=sstep(b.a,b.a+.06,p)*(1-sstep(b.z-.06,b.z,p));o=Math.round(o*100)/100;if(o!==b.o){b.o=o;b.el.style.opacity=o;b.el.style.transform='translateY('+((1-o)*24).toFixed(1)+'px)'}});
   var so=Math.round(sstep(0.8,0.92,p)*100)/100;set('un',unit,'opacity',(1-so*0.88).toFixed(2));set('so',settle,'opacity',String(so));set('sp',settle,'pointerEvents',so>.5?'auto':'none');
   if(so>.4&&!settled){settled=true;countUp(facts)}
-  set('th',thermo,'opacity',(1-sstep(0.76,0.86,p)*0.82).toFixed(2));
+  set('th',thermo,'opacity',(1-sstep(0.76,0.86,p)*(W<760?1:0.82)).toFixed(2));
   set('cu',cue,'opacity',(1-sstep(0.01,0.05,p)).toFixed(2));
   /* particles */
   ctx.setTransform(DPR,0,0,DPR,0,0);
