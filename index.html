@@ -426,12 +426,13 @@ dialog#sources[open]{animation:slideIn .6s var(--ease)}
 
 /* why: the chain */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.chain{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:clamp(16px,2vw,28px);position:relative}
-.chain::before,.chain::after{content:"";position:absolute;left:46px;right:46px;top:45px;height:2px;border-radius:2px;background:linear-gradient(90deg,#2E8FA3,#C6A15B 55%,#E8743B)}
+.chain{--g:clamp(16px,2vw,28px);list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--g);position:relative}
+.chain::before,.chain::after{content:"";position:absolute;left:46px;right:calc((100% - 4 * var(--g)) / 5 - 46px);top:45px;height:2px;border-radius:2px;background:linear-gradient(90deg,#2E8FA3,#C6A15B 55%,#E8743B)}
 .chain::before{opacity:.18}
 .chain::after{transform-origin:left;transform:scaleX(0);transition:transform 2.6s var(--ease) .3s}
 .chain.in::after{transform:scaleX(1)}
 .lk{position:relative;min-width:0}
+@media(min-width:901px){@supports (grid-template-rows:subgrid){.chain{grid-template-rows:repeat(3,auto) 1fr repeat(3,auto)}.lk{display:grid;grid-row:span 7;grid-template-rows:subgrid;align-content:start}.lk .pill{justify-self:start;align-self:start}}}
 .lk-dot{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:1px solid var(--line);position:relative;z-index:1;margin-bottom:24px;color:var(--c);box-shadow:0 0 0 8px var(--paper)}
 .lk-dot svg{width:36px;height:36px}
 .lk-n{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
@@ -665,7 +666,7 @@ input[type=range]:focus-visible{outline:2px solid var(--ice);outline-offset:4px;
         <p>Less air gets through, so the room takes longer to cool and the AC runs longer.<sup class="src"><a data-src="3">3</a></sup></p>
         <p class="lk-fix"><span>Fix at this stage</span>A routine clean</p>
         <div class="lk-cost" aria-hidden="true"><i></i></div>
-        <p class="pill ice">A contract fixes it here</p>
+        <p class="pill ice">Contract fixes it here</p>
       </li>
       <li class="lk" style="--c:#4E9A92;--w:22%">
         <span class="lk-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 10h16M4 14h16M4 18h16" stroke="currentColor" stroke-width="1.4"/><path d="M7 4v16M17 4v16" stroke="currentColor" stroke-width="1.1" opacity=".6"/></svg></span>
@@ -698,7 +699,7 @@ input[type=range]:focus-visible{outline:2px solid var(--ice);outline-offset:4px;
         <p>The compressor is the costliest part of the unit. When it fails, the room stays warm until it's replaced.</p>
         <p class="lk-fix"><span>Fix at this stage</span>A major repair, or a new unit</p>
         <div class="lk-cost" aria-hidden="true"><i></i></div>
-        <p class="pill heat">Without a contract, it ends here</p>
+        <p class="pill heat">Skipped care ends here</p>
       </li>
     </ol>
     <p class="chain-note mono" data-r>The bars show how the cost of a fix grows at each stage. Illustration, not a price list.</p>
