@@ -117,7 +117,9 @@ html:not(.js) .js-only{display:none!important}
 .nav-cta{display:flex;align-items:center;gap:14px}
 .nav-tel{font-family:var(--f-mono);font-size:13px;letter-spacing:.04em;opacity:.8}
 .nav .btn{padding:11px 20px;font-size:14.5px}
-@media(max-width:980px){.nav-links,.nav-tel{display:none}}
+.brand small,.nav-links a,.nav-tel,.nav .btn{white-space:nowrap}
+@media(max-width:1240px){.nav-tel{display:none}.nav-links a{padding:8px 11px}}
+@media(max-width:1080px){.nav-links{display:none}}
 @media(max-width:520px){.nav .btn{display:none}.brand{font-size:20px}}
 
 /* ============ HERO FILM ============ */
